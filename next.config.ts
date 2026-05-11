@@ -1,8 +1,28 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+
+  allowedDevOrigins: [
+    "http://localhost:3001/studio",
+    "http://localhost:3000",
+    "http://localhost:3002",
+    "http://187.124.68.21:*/*",
+    "http://187.124.68.21:3000",
+    "http://187.124.68.21:3001/studio",
+  ],
   /* config options here */
-  reactCompiler: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "cdn.sanity.io",
+      },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+    ],
+  },
 };
 
 export default nextConfig;
