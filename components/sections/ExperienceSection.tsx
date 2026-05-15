@@ -3,7 +3,6 @@ import Image from "next/image";
 import { defineQuery } from "next-sanity";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
-import type { ExperienceListItem } from "@/sanity.types";
 
 const EXPERIENCE_QUERY =
   defineQuery(`*[_type == "experience"] | order(startDate desc){
@@ -23,8 +22,7 @@ const EXPERIENCE_QUERY =
 }`);
 
 export async function ExperienceSection() {
-  const { data } = await sanityFetch({ query: EXPERIENCE_QUERY });
-  const experiences = data as ExperienceListItem[] | null;
+  const { data: experiences } = await sanityFetch({ query: EXPERIENCE_QUERY });
 
   if (!experiences || experiences.length === 0) {
     return null;

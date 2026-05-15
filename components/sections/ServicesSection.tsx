@@ -5,7 +5,6 @@ import Image from "next/image";
 import { defineQuery } from "next-sanity";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
-import type { ServiceListItem } from "@/sanity.types";
 
 const SERVICES_QUERY =
   defineQuery(`*[_type == "service"] | order(order asc, _createdAt desc){
@@ -24,8 +23,7 @@ const SERVICES_QUERY =
 }`);
 
 export async function ServicesSection() {
-  const { data } = await sanityFetch({ query: SERVICES_QUERY });
-  const services = data as ServiceListItem[] | null;
+  const { data: services } = await sanityFetch({ query: SERVICES_QUERY });
 
   if (!services || services.length === 0) {
     return null;

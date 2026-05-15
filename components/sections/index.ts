@@ -1,4 +1,5 @@
 export { AboutSection } from "./AboutSection";
+export { ProfileImage } from "./ProfileImage";
 export { AchievementsSection } from "./AchievementsSection";
 export { BlogSection } from "./BlogSection";
 export { CertificationsSection } from "./CertificationsSection";
@@ -10,4 +11,5 @@ export { HeroSection } from "./HeroSection";
 export { ProjectsSection } from "./ProjectsSection";
 export { ServicesSection } from "./ServicesSection";
 export { SkillsSection } from "./SkillsSection";
+export { SkillsChart } from "./SkillsChart";
 export { TestimonialsSection } from "./TestimonialsSection";

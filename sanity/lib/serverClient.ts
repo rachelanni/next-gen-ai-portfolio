@@ -1,10 +1,13 @@
+'use server'
 import { createClient } from "next-sanity";
-
+import { auth } from "@clerk/nextjs/server";
+import { currentUser } from "@clerk/nextjs/server";
+import { apiVersion, dataset, projectId } from "../env";
 
 export const serverClient = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
-  apiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
+  projectId,
+  dataset,
+  apiVersion,
   useCdn: true,
-  token: process.env.SANITY_SERVER_TOKEN,
+  token: process.env.SANITY_API_READ_TOKEN,
 });

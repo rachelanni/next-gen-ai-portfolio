@@ -7,8 +7,9 @@ const nextConfig: NextConfig = {
     "http://localhost:3000",
     "http://localhost:3002",
     "http://187.124.68.21:*/*",
-    "http://187.124.68.21:3000",
+    "http://187.124.68.21:3000/studio",
     "http://187.124.68.21:3001/studio",
+    "https://studio.jiriki.tech.sanity.studio/desk",
   ],
   /* config options here */
   images: {

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { defineQuery } from "next-sanity";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
-import type { EducationListItem } from "@/sanity.types";
 
 const EDUCATION_QUERY =
   defineQuery(`*[_type == "education"] | order(endDate desc, startDate desc){
@@ -23,8 +22,7 @@ const EDUCATION_QUERY =
 }`);
 
 export async function EducationSection() {
-  const { data } = await sanityFetch({ query: EDUCATION_QUERY });
-  const education = data as EducationListItem[] | null;
+  const { data: education } = await sanityFetch({ query: EDUCATION_QUERY });
 
   if (!education || education.length === 0) {
     return null;
@@ -73,7 +71,7 @@ export async function EducationSection() {
               className="group relative bg-card border rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300"
             >
               {/* Accent gradient bar */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-primary/60 to-primary/30 z-10" />
+              <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-primary via-primary/60 to-primary/30 z-10" />
 
               <div className="relative z-10 p-6">
                 {/* Header with logo and basic info */}

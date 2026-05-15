@@ -3,7 +3,6 @@ import Link from "next/link";
 import { defineQuery } from "next-sanity";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
-import type { BlogPostListItem } from "@/sanity.types";
 
 const BLOG_QUERY = defineQuery(`*[_type == "blog"] | order(publishedAt desc){
   title,
@@ -17,10 +16,9 @@ const BLOG_QUERY = defineQuery(`*[_type == "blog"] | order(publishedAt desc){
 }`);
 
 export async function BlogSection() {
-  const { data } = await sanityFetch({
+  const { data: posts } = await sanityFetch({
     query: BLOG_QUERY,
   });
-  const posts = data as BlogPostListItem[] | null;
 
   if (!posts || posts.length === 0) {
     return null;

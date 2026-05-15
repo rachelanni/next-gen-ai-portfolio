@@ -44,7 +44,7 @@ export default async function RootLayout({
             attribute="class"
             defaultTheme="system"
             enableSystem
-            disableTransitionOnChange
+            disableTransitionOnChange    
           >
             <Script
               src="https://cdn.platform.openai.com/deployments/chatkit/chatkit.js"

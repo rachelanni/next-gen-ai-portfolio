@@ -3,7 +3,6 @@ import Link from "next/link";
 import { defineQuery } from "next-sanity";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
-import type { ProjectListItem } from "@/sanity.types";
 
 const PROJECTS_QUERY =
   defineQuery(`*[_type == "project" && featured == true] | order(order asc)[0...6]{
@@ -18,8 +17,7 @@ const PROJECTS_QUERY =
 }`);
 
 export async function ProjectsSection() {
-  const { data } = await sanityFetch({ query: PROJECTS_QUERY });
-  const projects = data as ProjectListItem[] | null;
+  const { data:projects} = await sanityFetch({ query: PROJECTS_QUERY });
 
   if (!projects || projects.length === 0) {
     return null;

@@ -1,8 +1,7 @@
 import { PortableText } from "@portabletext/react";
 import Link from "next/link";
 import { defineQuery } from "next-sanity";
-import type { AboutSectionQueryResult, ProfileStat } from "@/sanity.types";
-import { sanityFetch } from "../../sanity/lib/live";
+import { sanityFetch } from "@/sanity/lib/live";
 
 const ABOUT_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
   firstName,
@@ -16,8 +15,7 @@ const ABOUT_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
 }`);
 
 export async function AboutSection() {
-  const { data } = await sanityFetch({ query: ABOUT_QUERY });
-  const profile = data as AboutSectionQueryResult;
+  const { data: profile } = await sanityFetch({ query: ABOUT_QUERY });
 
   if (!profile) {
     return null;
@@ -99,7 +97,7 @@ export async function AboutSection() {
         {profile.stats && profile.stats.length > 0 && (
           <div className="@container mt-12 pt-12 border-t">
             <div className="grid grid-cols-2 @lg:grid-cols-4 gap-6">
-              {profile.stats.map((stat: ProfileStat, idx: number) => (
+              {profile.stats.map((stat, idx) => (
                 <div
                   key={`${stat.label}-${idx}`}
                   className="@container/stat text-center"

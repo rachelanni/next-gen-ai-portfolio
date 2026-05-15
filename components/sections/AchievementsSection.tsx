@@ -4,7 +4,6 @@ import Link from "next/link";
 import { defineQuery } from "next-sanity";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
-import type { AchievementListItem } from "@/sanity.types";
 
 const ACHIEVEMENTS_QUERY =
   defineQuery(`*[_type == "achievement"] | order(date desc){
@@ -20,10 +19,9 @@ const ACHIEVEMENTS_QUERY =
 }`);
 
 export async function AchievementsSection() {
-  const { data } = await sanityFetch({
+  const { data: achievements } = await sanityFetch({
     query: ACHIEVEMENTS_QUERY,
   });
-  const achievements = data as AchievementListItem[] | null;
 
   if (!achievements || achievements.length === 0) {
     return null;

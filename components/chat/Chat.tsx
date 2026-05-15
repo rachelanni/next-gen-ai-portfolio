@@ -1,16 +1,49 @@
 "use client";
 
 import { ChatKit, useChatKit } from "@openai/chatkit-react";
-import { createSession } from "@/app/actions/create-session";
+import { SignInButton, useAuth } from "@clerk/nextjs";
 import type { CHAT_PROFILE_QUERYResult } from "@/sanity.types";
 import { useSidebar } from "../ui/sidebar";
+import { createSession } from "@/app/actions/create-session";
+import {ClerkProvider} from "@clerk/nextjs";
 
 export function Chat({
   profile,
 }: {
-  profile: CHAT_PROFILE_QUERYResult | null;
+  profile: CHAT_PROFILE_QUERYResult | !null;
 }) {
+  const { isSignedIn, isLoaded } = useAuth();
   const { toggleSidebar } = useSidebar();
+
+  if (!isLoaded) {
+    return (
+      <div className="flex h-full w-full items-center justify-center">
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-current border-t-transparent opacity-50" />
+      </div>
+    );
+  }
+
+  if (!isSignedIn) {
+    return (
+      <div className="flex h-full w-full flex-col items-center justify-center gap-6 p-8 text-center">
+        <div className="space-y-2">
+          <h2 className="text-xl font-semibold">Sign in to chat</h2>
+          <p className="text-sm text-muted-foreground">
+            Create a free account to chat with{" "}
+            {profile?.firstName ? `${profile.firstName}'s` : "my"} AI twin.
+          </p>
+        </div>
+        <SignInButton mode="modal">
+          <button
+            type="button"
+            className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Sign in
+          </button>
+        </SignInButton>
+      </div>
+    );
+  }
   // Generate greeting based on available profile data
   const getGreeting = () => {
     if (!profile?.firstName) {

@@ -2,7 +2,6 @@ import { defineQuery } from "next-sanity";
 import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
-import type { TestimonialListItem } from "@/sanity.types";
 
 const TESTIMONIALS_QUERY =
   defineQuery(`*[_type == "testimonial" && featured == true] | order(order asc){
@@ -18,10 +17,9 @@ const TESTIMONIALS_QUERY =
 }`);
 
 export async function TestimonialsSection() {
-  const { data } = await sanityFetch({
+  const { data: testimonials } = await sanityFetch({
     query: TESTIMONIALS_QUERY,
   });
-  const testimonials = data as TestimonialListItem[] | null;
 
   if (!testimonials || testimonials.length === 0) {
     return null;

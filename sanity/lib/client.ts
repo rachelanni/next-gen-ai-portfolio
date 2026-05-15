@@ -1,13 +1,9 @@
 import { createClient } from "next-sanity";
 
-import { apiVersion, dataset, projectId } from "../env";
-
 export const client = createClient({
-  projectId,
-  dataset,
-  apiVersion,
+  projectId: "9z8dcsq1",
+  dataset: 'production',
+  apiVersion: "2026-05-11",
   useCdn: true,
-  stega: {
-    studioUrl: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL,
-  },
-});
+  stega: { studioUrl: "http://localhost:3000/studio" },
+})

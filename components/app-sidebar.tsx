@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { Sidebar, SidebarContent, SidebarRail } from "../components/ui/sidebar";
 import ChatWrapper from "./chat/ChatWrapper";
-
+import { Sidebar,SidebarContent, SidebarRail } from "@/components/ui/sidebar";
+ 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar {...props}>

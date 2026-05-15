@@ -10,7 +10,7 @@ import { defineConfig } from "sanity";
 import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
-import { apiVersion, dataset, projectId, sanityStudioPreviewOrigin } from "./sanity/env";
+import { apiVersion, dataset, projectId } from "./sanity/env";
 import { schema } from "./sanity/schemaTypes";
 import { structure } from "./sanity/structure";
 
@@ -34,7 +34,7 @@ export default defineConfig({
     }),
     presentationTool({
       previewUrl: {
-        origin: process.env.SANITY_STUDIO_PREVIEW_ORIGIN,
+        initial: process.env.SANITY_STUDIO_PREVIEW_ORIGIN,
         preview: "/",
         previewMode: {
           enable: "/api/draft-mode/enable",
@@ -44,7 +44,7 @@ export default defineConfig({
     // Vision is for querying with GROQ from inside the Studio
     // https://www.sanity.io/docs/the-vision-plugin
     visionTool({
-      defaultApiVersion: apiVersion,
+      defaultApiVersion: "2026-05-11",
       title: "GROQ",
     }),
   ],

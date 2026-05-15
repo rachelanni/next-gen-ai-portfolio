@@ -4,7 +4,6 @@ import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect
 import { LayoutTextFlip } from "@/components/ui/layout-text-flip";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
-import type { HeroSectionQueryResult } from "@/sanity.types";
 import { ProfileImage } from "./ProfileImage";
 
 const HERO_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
@@ -25,8 +24,7 @@ const HERO_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
 }`);
 
 export async function HeroSection() {
-  const { data } = await sanityFetch({ query: HERO_QUERY });
-  const profile = data as HeroSectionQueryResult;
+  const { data: profile } = await sanityFetch({ query: HERO_QUERY });
 
   if (!profile) {
     return null;
@@ -52,13 +50,11 @@ export async function HeroSection() {
               {profile.headlineStaticText &&
               profile.headlineAnimatedWords &&
               profile.headlineAnimatedWords.length > 0 ? (
-                <div className="text-xl @md/hero:text-2xl @lg/hero:text-3xl text-muted-foreground font-medium">
-                  <LayoutTextFlip
-                    text={profile.headlineStaticText}
-                    words={profile.headlineAnimatedWords}
-                    duration={profile.headlineAnimationDuration || 3000}
-                  />
-                </div>
+                <LayoutTextFlip 
+                  text={profile.headlineStaticText}
+                  words={profile.headlineAnimatedWords}
+                  duration={profile.headlineAnimationDuration || 3000}
+                />
               ) : (
                 <p className="text-xl @md/hero:text-2xl @lg/hero:text-3xl text-muted-foreground font-medium">
                   {profile.headline}
